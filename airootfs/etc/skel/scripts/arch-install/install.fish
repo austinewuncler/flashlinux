@@ -49,7 +49,6 @@ function main
     install_base
     generate_fstab
     configure_system "$disk" "$target_hostname" "$username"
-    enter_chroot
     unmount_filesystems
 
     log_success "Done. You can reboot now."

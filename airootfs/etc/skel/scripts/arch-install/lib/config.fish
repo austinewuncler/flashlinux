@@ -7,13 +7,13 @@ set --global BTRFS_OPTS compress=zstd,noatime
 set --global MIRROR_COUNTRIES KE,ZA
 
 set --global BASE_PACKAGES base linux linux-firmware
-set --global EXTRA_PACKAGES base-devel btrfs-progs networkmanager neovim refind intel-ucode fish git sbsigntools mokutil openssl
+set --global EXTRA_PACKAGES base-devel btrfs-progs networkmanager neovim refind intel-ucode fish git sbsigntools mokutil openssl sof-firmware tuned tuned-ppd bluez bluez-utils
 
 set --global TIMEZONE Africa/Nairobi
 set --global LOCALE en_US.UTF-8
 set --global USER_SHELL (command -v fish)
 set --global DEFAULT_EDITOR nvim
-set --global SERVICES NetworkManager.service systemd-timesyncd.service fstrim.timer
+set --global SERVICES NetworkManager.service systemd-timesyncd.service fstrim.timer tuned.service tuned-ppd.service bluetooth.service
 
 set --global SECURE_BOOT true
 set --global SHIM_AUR_PACKAGE shim-signed-bin

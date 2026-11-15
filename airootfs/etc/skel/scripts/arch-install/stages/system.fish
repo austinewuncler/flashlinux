@@ -140,15 +140,3 @@ function configure_system --argument-names disk target_hostname username
         enroll_mok
     end
 end
-
-function enter_chroot
-    command --query arch-chroot
-    or fail_and_exit "'arch-chroot' is not available (install arch-install-scripts)."
-
-    log_step "Entering the new system. Type 'exit' (or press Ctrl-D) when you are done."
-
-    arch-chroot "$MOUNT_POINT"
-    or log_warning "The chroot shell exited with status $status."
-
-    log_success "Left the chroot."
-end
