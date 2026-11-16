@@ -127,6 +127,21 @@ function configure_accounts --argument-names username
     log_success "Accounts configured."
 end
 
+function configure_reflector
+    log_step "Creating reflector config file..."
+
+    write_file "$MOUNT_POINT/etc/xdg/reflector/reflector.conf" \
+        '--connection-timeout 60' \
+        '--country KE,ZA' \
+        '--download-timeout 60' \
+        '--latest 5' \
+        '--protocol https' \
+        '--save /etc/pacman.d/mirrorlist' \
+        '--sort rate'
+
+    log_success "Reflector config successfully written."
+end
+
 function configure_system --argument-names disk target_hostname username
     configure_time_and_locale "$target_hostname"
     configure_editor
@@ -134,6 +149,7 @@ function configure_system --argument-names disk target_hostname username
     install_bootloader (partition_path "$disk" 2) "$username"
 
     install_refind_theme
+    configure_reflector
     enable_services
 
     if test "$SECURE_BOOT" = true
