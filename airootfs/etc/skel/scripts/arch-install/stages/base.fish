@@ -27,7 +27,7 @@ end
 function install_base
     log_step "Installing base system ($BASE_PACKAGES $EXTRA_PACKAGES)..."
 
-    run pacstrap -K "$MOUNT_POINT" $BASE_PACKAGES $EXTRA_PACKAGES
+    run pacstrap -KP "$MOUNT_POINT" $BASE_PACKAGES $EXTRA_PACKAGES
 
     log_success "Base system installed."
 end

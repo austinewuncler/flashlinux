@@ -101,6 +101,16 @@ end
 function enable_services
     log_step "Enabling services ($SERVICES)..."
 
+    write_file "$MOUNT_POINT/etc/greetd/config.toml" \
+        '[terminal]' \
+        'vt = 1' \
+        '' \
+        '[default_session]' \
+        'command = "/usr/bin/noctalia-greeter-session"' \
+        'user = "greeter"'
+
+    pkgfile --update
+
     chroot_run systemctl enable $SERVICES
 
     log_success "Services enabled."
@@ -119,7 +129,7 @@ function configure_accounts --argument-names username
     grep --quiet --line-regexp --fixed-strings "$USER_SHELL" "$MOUNT_POINT/etc/shells"
     or printf '%s\n' "$USER_SHELL" >>"$MOUNT_POINT/etc/shells"
 
-    chroot_run useradd --create-home --groups wheel --shell "$USER_SHELL" "$username"
+    chroot_run useradd --create-home --groups wheel,docker --shell "$USER_SHELL" "$username"
     write_file "$MOUNT_POINT/etc/sudoers.d/10-wheel" "%wheel ALL=(ALL:ALL) ALL"
     run chmod 440 "$MOUNT_POINT/etc/sudoers.d/10-wheel"
     set_password "$username"
