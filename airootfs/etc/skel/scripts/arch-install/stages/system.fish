@@ -133,6 +133,7 @@ function configure_accounts --argument-names username
     write_file "$MOUNT_POINT/etc/sudoers.d/10-wheel" "%wheel ALL=(ALL:ALL) ALL"
     run chmod 440 "$MOUNT_POINT/etc/sudoers.d/10-wheel"
     set_password "$username"
+    setfacl --modify 'u:$username:rwX' "$MOUNT_POINT/var/cache/pacman/pkg"
 
     log_success "Accounts configured."
 end
