@@ -7,7 +7,7 @@ set --global BTRFS_OPTS compress=zstd,noatime
 set --global MIRROR_COUNTRIES KE,ZA
 
 set --global BASE_PACKAGES base linux linux-firmware
-set --global EXTRA_PACKAGES base-devel bluez bluez-utils btrfs-progs docker fish git greetd intel-ucode mokutil neovim networkmanager noctalia-greeter noto-fonts noto-fonts-emoji openssl pkgfile refind reflector sbsigntools sof-firmware tuned tuned-ppd
+set --global EXTRA_PACKAGES base-devel bluez bluez-utils btrfs-progs docker fish git greetd intel-ucode mokutil neovim networkmanager noctalia-greeter noto-fonts noto-fonts-emoji pkgfile refind reflector sbsigntools sof-firmware tuned tuned-ppd
 
 set --global TIMEZONE Africa/Nairobi
 set --global LOCALE en_US.UTF-8
